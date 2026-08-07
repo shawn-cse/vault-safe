@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="A local encrypted password manager using Web Crypto AES-GCM, search, copy actions, and an explicit lock workflow." name="description"/>
+  <meta content="shawn-cse" name="author"/>
+  <title>
+   VaultSafe
+  </title>
+  <link href="assets/css/styles.css" rel="stylesheet"/>
+  <meta content="#07110f" name="theme-color"/>
+ </head>
+ <body class="project-vaultsafe mode-vault">
+  <!-- VaultSafe interface — custom layout and visual system -->
+  <!-- VaultSafe interface — custom layout and visual system -->
+  <div class="app-shell" data-project="vaultsafe">
+   <aside class="sidebar">
+    <a class="brand" href="#">
+     <span class="brand-mark">
+      VS
+     </span>
+     <span>
+      VaultSafe
+     </span>
+    </a>
+    <nav class="nav">
+     <a class="active" href="#dashboard">
+      <span>
+       ⌂
+      </span>
+      Dashboard
+     </a>
+     <a class="" href="#workspace">
+      <span>
+       ◫
+      </span>
+      Workspace
+     </a>
+     <a class="" href="#reports">
+      <span>
+       ⌁
+      </span>
+      Reports
+     </a>
+     <a class="" href="#settings">
+      <span>
+       ⚙
+      </span>
+      Settings
+     </a>
+    </nav>
+    <div class="sidebar-footer">
+     Built by
+     <strong>
+      shawn-cse
+     </strong>
+     <br/>
+     shawnazd@gmail.com
+    </div>
+   </aside>
+   <main class="main">
+    <header class="topbar">
+     <div class="top-actions">
+      <button aria-label="Open menu" class="btn btn-ghost btn-sm mobile-menu" id="menuBtn">
+       ☰
+      </button>
+      <h1>
+       VaultSafe
+      </h1>
+     </div>
+     <div class="top-actions">
+      <span class="pill hide-mobile">
+       VaultSafe / Professional UI
+      </span>
+      <a class="btn btn-ghost btn-sm hide-mobile" href="https://github.com/shawn-cse" rel="noreferrer" target="_blank">
+       GitHub
+      </a>
+     </div>
+    </header>
+    <div class="content">
+     <section class="hero" id="dashboard">
+      <div>
+       <div class="eyebrow">
+        Professional rebuild
+       </div>
+       <h2>
+        VaultSafe
+       </h2>
+       <p>
+        A browser-based credential vault with local encryption, search, copy actions, and automatic locking.
+       </p>
+      </div>
+      <div class="hero-badge">
+       VS
+      </div>
+     </section>
+     <section class="section">
+      <div class="grid stats">
+       <article class="card stat">
+        <div>
+         <span class="label">
+          Vault status
+         </span>
+         <strong id="vaultStatus">
+          Locked
+         </strong>
+         <small class="muted">
+          Local encryption
+         </small>
+        </div>
+        <span class="stat-icon">
+         ▣
+        </span>
+       </article>
+       <article class="card stat">
+        <div>
+         <span class="label">
+          Credentials
+         </span>
+         <strong id="credentialCount">
+          0
+         </strong>
+         <small class="muted">
+          Encrypted entries
+         </small>
+        </div>
+        <span class="stat-icon">
+         ●
+        </span>
+       </article>
+       <article class="card stat">
+        <div>
+         <span class="label">
+          Security
+         </span>
+         <strong id="securityStat">
+          AES-GCM
+         </strong>
+         <small class="muted">
+          Web Crypto
+         </small>
+        </div>
+        <span class="stat-icon">
+         ◆
+        </span>
+       </article>
+       <article class="card stat">
+        <div>
+         <span class="label">
+          Storage
+         </span>
+         <strong id="storageStat">
+          Local
+         </strong>
+         <small class="muted">
+          No cloud sync
+         </small>
+        </div>
+        <span class="stat-icon">
+         ⌁
+        </span>
+       </article>
+      </div>
+     </section>
+     <section class="section" id="workspace">
+      <div class="card center stack" id="lockPanel">
+       <div class="hero-badge vault-lock-icon">
+        🔒
+       </div>
+       <h2>
+        Unlock your vault
+       </h2>
+       <p class="muted">
+        On first use, this password creates the encrypted vault. Use the same password later to unlock it.
+       </p>
+       <input class="input control-narrow" id="masterPassword" placeholder="Master password" type="password"/>
+       <button class="btn btn-primary control-narrow" id="unlockVault">
+        Unlock / create vault
+       </button>
+       <div id="lockMessage">
+       </div>
+      </div>
+      <div class="hidden" id="vaultPanel">
+       <div class="grid two-col">
+        <article class="card">
+         <h3>
+          Add credential
+         </h3>
+         <form class="stack" id="credentialForm">
+          <input class="input" name="service" placeholder="Service" required=""/>
+          <input class="input" name="username" placeholder="Username or email" required=""/>
+          <input class="input" name="password" placeholder="Password" required="" type="password"/>
+          <input class="input" name="url" placeholder="https://example.com" type="url"/>
+          <button class="btn btn-primary">
+           Encrypt and save
+          </button>
+         </form>
+        </article>
+        <article class="card">
+         <div class="section-head">
+          <div>
+           <h3>
+            Security controls
+           </h3>
+           <p>
+            Vault is only decrypted in memory.
+           </p>
+          </div>
+         </div>
+         <div class="list">
+          <div class="list-item">
+           <strong>
+            AES-GCM encryption
+           </strong>
+           <span class="pill success">
+            Enabled
+           </span>
+          </div>
+          <div class="list-item">
+           <strong>
+            PBKDF2 key derivation
+           </strong>
+           <span class="pill success">
+            Enabled
+           </span>
+          </div>
+          <div class="list-item">
+           <strong>
+            Cloud sync
+           </strong>
+           <span class="pill">
+            Disabled
+           </span>
+          </div>
+         </div>
+         <button class="btn btn-danger mt-14" id="lockVault">
+          Lock now
+         </button>
+        </article>
+       </div>
+       <section class="section">
+        <div class="section-head">
+         <div>
+          <h3>
+           Saved credentials
+          </h3>
+          <p>
+           Search, copy, or delete encrypted entries.
+          </p>
+         </div>
+         <input class="input" id="credentialSearch" placeholder="Search service"/>
+        </div>
+        <div class="grid three-col" id="credentialList">
+        </div>
+       </section>
+      </div>
+     </section>
+    </div>
+    <footer class="footer">
+     © 2026 shawn-cse · shawnazd@gmail.com · Responsive and GitHub Pages ready
+    </footer>
+   </main>
+  </div>
+  <div class="toast" id="toast" role="status">
+  </div>
+  <script src="assets/js/app.js">
+  </script>
+ </body>
+</html>
